@@ -282,8 +282,40 @@ class Ui_MainWindow(object):
 	############################### EXERCISE 1 ###############################
     # Clear all leds and widgtets when the Close all leds is pressed
     def close_all_leds(self):
-        pass
-        ''' complete with necesarry code '''
+        global interiorLed,progress_bar_value,KL_position
+        global brightness_left_door,brightness_right_door
+        global flag_left_door,flag_right_door,warning
+
+        # Reset variabile globale
+        interiorLed=False
+        progress_bar_value=0
+        KL_position=0
+        brightness_left_door=0
+        brightness_right_door=0
+        flag_left_door=False
+        flag_right_door=False
+        warning=False
+
+        # Stinge toate LED-urile (culoare "gri" = stins)
+        self.interior_lights.setStyleSheet("background-color:gray;border-radius:5px;")
+        self.set4leds("gray", "gray", "gray", "gray")
+        self.set_bg_colors("gray","gray","gray","gray")
+        self.setWarningLights("gray", "gray", "gray", "gray")
+
+        # Reset widget-uri de input
+        self.spinBox.setValue(0)
+        self.spinBox_left.setValue(0)
+        self.spinBox_right.setValue(0)
+        self.left_door_slider.setValue(0)
+        self.right_door_slider.setValue(0)
+        self.progress_bar.setValue(0)
+
+        # Reset texte KL
+        self.current_kl_label.setText("Current KL: no_KL")
+        self.prev_kl_label.setText("")
+        self.next_kl_label.setText("KL_s")
+        self.prev_kl.setEnabled(False)
+        self.next_kl.setEnabled(True)
 	  
     # Open one led when interior lights is pressed  
     def interior_light_led(self,b1):
@@ -291,8 +323,16 @@ class Ui_MainWindow(object):
  
 	# Function called from button handler 
     def set_interior_lights(self):
-        pass
-        ''' complete with necesarry code '''
+        global interiorLed
+
+        if interiorLed == False:
+            # LED-ul e stins -> îl aprindem
+            interiorLed = True
+            self.interior_light_led("green")
+        else:
+            # LED-ul e aprins -> îl stingem
+            interiorLed = False
+            self.interior_light_led("white")
 
 		
 	############################### EXERCISE 2 ###############################
