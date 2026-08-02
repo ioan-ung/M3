@@ -509,23 +509,54 @@ class Ui_MainWindow(object):
 	 ################################ BONUS ################################
 	# Open left door untill the obstacle is detected
     def fade_door_left(self):
-        pass
-        ''' complete with necesarry code '''
+        obstacle = self.spinBox_left.value()
+        for val in range(0, obstacle + 1):
+            self.left_door_slider.setValue(val)
+            if val == obstacle and obstacle > 0:
+                self.left_door.setStyleSheet("background-color: red; font: bold;")
+            else:
+                g = int(val * 2.55)
+                self.left_door.setStyleSheet(f"background-color: rgb(0, {g}, 0); font: bold;")
+            QtWidgets.QApplication.processEvents()
+            time.sleep(0.02)
 
     # Fade out left door led brightness when slider is moving under obstacle value
     def valuechange_left_slider(self):
-        pass
-        ''' complete with necesarry code '''
+        slider_val = self.left_door_slider.value()
+        obstacle = self.spinBox_left.value()
+        if slider_val >= obstacle and obstacle > 0:
+            self.left_door.setStyleSheet("background-color: red; font: bold;")
+        elif slider_val == 0:
+            self.left_door.setStyleSheet("font: bold;")
+        else:
+            g = int(slider_val * 2.55)
+            self.left_door.setStyleSheet(f"background-color: rgb(0, {g}, 0); font: bold;")
 
     # Open right door untill the obstacle is detected      
     def fade_door_right(self):
-        pass
-        ''' complete with necesarry code '''
+        obstacle = self.spinBox_right.value()
+        for val in range(0, obstacle + 1):
+            self.right_door_slider.setValue(val)
+            if val == obstacle and obstacle > 0:
+                self.right_door.setStyleSheet("background-color: red; font: bold;")
+            else:
+                g = int(val * 2.55)
+                self.right_door.setStyleSheet(f"background-color: rgb(0, {g}, 0); font: bold;")
+            QtWidgets.QApplication.processEvents()
+            time.sleep(0.02)
 
     # Fade out right door led brightness when slider is moving under obstacle value
     def valuechange_right_slider(self):
-        pass
-        ''' complete with necesarry code '''
+        slider_val = self.right_door_slider.value()
+        obstacle = self.spinBox_right.value()
+        if slider_val >= obstacle and obstacle > 0:
+            self.right_door.setStyleSheet("background-color: red; font: bold;")
+        elif slider_val == 0:
+            self.right_door.setStyleSheet("font: bold;")
+        else:
+            g = int(slider_val * 2.55)
+            self.right_door.setStyleSheet(f"background-color: rgb(0, {g}, 0); font: bold;")
+
 	
 
 
