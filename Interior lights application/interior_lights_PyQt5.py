@@ -380,8 +380,14 @@ class Ui_MainWindow(object):
 	############################### EXERCISE 3 ###############################
 	# Change progress bar value when spinbox value is changed
     def valuechange(self):
-        pass
-        ''' complete with necesarry code '''
+        spin_val = self.spinBox.value()
+        pb_val = self.progress_bar.value()
+
+        if spin_val > pb_val:
+            self.change_pb_down_value(spin_val)
+        elif spin_val < pb_val:
+            self.change_pb_up_value(spin_val)
+
 	
 	# Change led brightness down when the spinbox value (representing led brightness percentage) is less than progress bar value 
     def change_pb_down_value(self,value):
@@ -390,12 +396,18 @@ class Ui_MainWindow(object):
 
         for val in range(current_val,target_val+1):
             self.progress_bar.setValue(val)
+            QtWidgets.QApplication.processEvents()
             time.sleep(0.01)
 	
 	# Change led brightness up when the spinbox value (representing led brightness percentage) is bigger than progress bar value 
     def change_pb_up_value(self,value):
-        pass
-        ''' complete with necesarry code '''
+        current_val = self.progress_bar.value()
+        target_val = self.spinBox.value()
+
+        for val in range(current_val,target_val-1,-1):
+            self.progress_bar.setValue(val)
+            QtWidgets.QApplication.processEvents()
+            time.sleep(0.01)
 	
 	############################### EXERCISE 4 ###############################
     # Succesice KL led turn 
