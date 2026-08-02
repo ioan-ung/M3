@@ -31,8 +31,9 @@ class MyThread_sweep(QThread):
     sweepLedsSignal = pyqtSignal(int)
 
     def run(self):
-        pass
-        ''' complete with necesarry code '''
+        for i in range(4):
+            self.sweepLedsSignal.emit(i)  # trimite indexul curent (0,1,2,3) către UI
+            time.sleep(0.3)
 
 ############################### EXERCISE 5 #################################
 class MyThread_warning(QThread):
@@ -41,6 +42,9 @@ class MyThread_warning(QThread):
     def run(self):
         pass
         ''' complete with necesarry code '''
+
+
+
 
 
 class Ui_MainWindow(object):
@@ -53,8 +57,24 @@ class Ui_MainWindow(object):
         
         MainWindow.setCentralWidget(self.centralwidget)
         
-        # Set background application color
-        self.centralwidget.setStyleSheet("background-color: white;")
+        # Set background application color and widget styles
+        self.centralwidget.setStyleSheet("""
+            QWidget#centralwidget {
+                background-color: white;
+            }
+
+
+            QProgressBar {
+                border: 1px solid #777777;
+                border-radius: 4px;
+                text-align: center;
+                background-color: #e0e0e0;
+                color: black;
+            }
+            QProgressBar::chunk {
+                background-color: #0078d7;
+            }
+        """)
 
         # Continental image
         self.label = QtWidgets.QLabel(self.centralwidget)
@@ -231,14 +251,14 @@ class Ui_MainWindow(object):
         # Close all leds button
         self.close_all = QtWidgets.QPushButton(MainWindow)
         self.close_all.setText("Close all leds")
-        self.close_all.setStyleSheet("font: bold;color: red")
+        self.close_all.setStyleSheet("font: bold;color: red; background-color: lightgray;")
         self.close_all.setGeometry(QtCore.QRect(50, 50, 120, 35))
         self.close_all.clicked.connect(self.close_all_leds)
 
         # 1 Led inside
         self.interior_lights = QtWidgets.QPushButton(MainWindow)
         self.interior_lights.setText("Interior lights")
-        self.interior_lights.setStyleSheet("font: bold;")
+        self.interior_lights.setStyleSheet("font: bold; background-color: lightgray;")
         self.interior_lights.setGeometry(QtCore.QRect(50, 150, 160, 41))
         self.interior_lights.clicked.connect(self.set_interior_lights)
         
@@ -265,9 +285,9 @@ class Ui_MainWindow(object):
         self.spinBox.valueChanged.connect(self.valuechange)
 
         # Sweep button
-        self.sweep = QtWidgets.QPushButton(MainWindow)
+        self.sweep = QtWidgets.QPushButton(self.centralwidget)
         self.sweep.setText("Sweep")
-        self.sweep.setStyleSheet("font: bold;")
+        self.sweep.setStyleSheet("font: bold; background-color: lightgray;")
         self.sweep.setGeometry(QtCore.QRect(50, 200, 160, 41))
         self.sweep.clicked.connect(self.sweep_threads)
         
@@ -298,6 +318,7 @@ class Ui_MainWindow(object):
 
         # Stinge toate LED-urile (culoare "gri" = stins)
         self.interior_lights.setStyleSheet("background-color:gray;border-radius:5px;")
+        self.sweep.setStyleSheet("background-color:gray;border-radius:5px;")
         self.set4leds("gray", "gray", "gray", "gray")
         self.set_bg_colors("gray","gray","gray","gray")
         self.setWarningLights("gray", "gray", "gray", "gray")
@@ -344,8 +365,9 @@ class Ui_MainWindow(object):
 	
 	#Sweep Leds function
     def sweep_leds(self,val):
-        pass
-        ''' complete with necesarry code '''
+        colors = ["gray", "gray", "gray", "gray"]
+        colors[val] = "green"
+        self.set4leds(colors[0], colors[1], colors[2], colors[3])
 		
 	#Sweep Leds
     def set4leds(self,led1,led2,led3,led4):
@@ -363,8 +385,12 @@ class Ui_MainWindow(object):
 	
 	# Change led brightness down when the spinbox value (representing led brightness percentage) is less than progress bar value 
     def change_pb_down_value(self,value):
-        pass
-        ''' complete with necesarry code '''
+        current_val = self.progress_bar.value()
+        target_val = self.spinBox.value()
+
+        for val in range(current_val,target_val+1):
+            self.progress_bar.setValue(val)
+            time.sleep(0.01)
 	
 	# Change led brightness up when the spinbox value (representing led brightness percentage) is bigger than progress bar value 
     def change_pb_up_value(self,value):
@@ -444,8 +470,9 @@ class Ui_MainWindow(object):
         pass
         ''' complete with necesarry code '''
 	
-	
-	
+
+
+
 
     
 class MyWindow(QtWidgets.QMainWindow):
@@ -471,6 +498,18 @@ class MyWindow(QtWidgets.QMainWindow):
 if __name__ == "__main__":
     import sys
     app = QtWidgets.QApplication(sys.argv)
+    app.setStyle("Fusion")
+
+    # Force light palette so Fusion doesn't inherit macOS dark mode
+    palette = QtGui.QPalette()
+    palette.setColor(QtGui.QPalette.Window, QtGui.QColor(255, 255, 255))
+    palette.setColor(QtGui.QPalette.WindowText, QtGui.QColor(0, 0, 0))
+    palette.setColor(QtGui.QPalette.Base, QtGui.QColor(255, 255, 255))
+    palette.setColor(QtGui.QPalette.AlternateBase, QtGui.QColor(245, 245, 245))
+    palette.setColor(QtGui.QPalette.Text, QtGui.QColor(0, 0, 0))
+    palette.setColor(QtGui.QPalette.Button, QtGui.QColor(240, 240, 240))
+    palette.setColor(QtGui.QPalette.ButtonText, QtGui.QColor(0, 0, 0))
+    app.setPalette(palette)
     MainWindow = MyWindow()
     ui = Ui_MainWindow()
     ui.setupUi(MainWindow)
