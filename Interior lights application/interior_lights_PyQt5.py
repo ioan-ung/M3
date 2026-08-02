@@ -411,24 +411,43 @@ class Ui_MainWindow(object):
 	
 	############################### EXERCISE 4 ###############################
     # Succesice KL led turn 
-    def KL_lights(self,KL):
-        pass
-        ''' complete with necesarry code '''
+    def KL_lights(self, KL):
+        global KL_position, KL_list
+        
+        list_colors=['grey','brown','green','red','blue']
+        # 1. Update text labels
+        self.current_kl_label.setText(f"Current KL: {KL_list[KL_position]}")
+        self.prev_kl_label.setText(KL_list[KL_position - 1] if KL_position > 0 else "")
+        self.next_kl_label.setText(KL_list[KL_position + 1] if KL_position < len(KL_list) - 1 else "")
+        
+        # 2. Update 4 KL LEDs (green for active levels, gray for inactive)
+        colors = ["gray"] * 4
+        for i in range(KL_position):
+            colors[i] = list_colors[KL_position]
+        self.set_bg_colors(colors[0], colors[1], colors[2], colors[3])
 	
 	# Set previous value for KL when previous KL button is pressed
     def prev_kl_function(self):
-        pass
-        ''' complete with necesarry code '''
+        global KL_position, KL_list
+        if KL_position > 0:
+            KL_position -= 1
+            self.set_enable()
+            self.KL_lights(KL_list[KL_position])
       
     # Set next value for KL when next KL button is pressed
     def next_kl_function(self):
-        pass
-        ''' complete with necesarry code '''
+        global KL_position, KL_list
+        if KL_position < len(KL_list) - 1:
+            KL_position += 1
+            self.set_enable()
+            self.KL_lights(KL_list[KL_position])
 	
 	# Set enable KL buttons
     def set_enable(self):
-        pass
-        ''' complete with necesarry code '''
+        global KL_position,KL_list
+
+        self.prev_kl.setEnabled(KL_position>0)
+        self.next_kl.setEnabled(KL_position<len(KL_list)-1)
 	
 	# Set KL leds colors
     def set_bg_colors(self,l1,l2,l3,l4):
