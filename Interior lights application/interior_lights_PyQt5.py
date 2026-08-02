@@ -40,8 +40,13 @@ class MyThread_warning(QThread):
     warningLightsSignal = pyqtSignal(int)
 
     def run(self):
-        pass
-        ''' complete with necesarry code '''
+        global warning
+        while warning:
+            self.warningLightsSignal.emit(1)
+            time.sleep(0.5)
+            self.warningLightsSignal.emit(0)
+            time.sleep(0.5)
+
 
 
 
@@ -414,7 +419,7 @@ class Ui_MainWindow(object):
     def KL_lights(self, KL):
         global KL_position, KL_list
         
-        list_colors=['grey','brown','green','red','blue']
+        list_colors=['grey','orange','green','red','blue']
         # 1. Update text labels
         self.current_kl_label.setText(f"Current KL: {KL_list[KL_position]}")
         self.prev_kl_label.setText(KL_list[KL_position - 1] if KL_position > 0 else "")
@@ -468,15 +473,36 @@ class Ui_MainWindow(object):
 	############################### EXERCISE 5 ##############################
 	# Warning lights thread
     def warningLightsButton(self):
-        ''' complete with necesarry code '''
-        self.thread_warning = MyThread_warning()
-        self.thread_warning.warningLightsSignal.connect(self.whileLights)
-        self.thread_warning.start()
+        global warning
+        if not warning:
+            warning = True
+            self.thread_warning = MyThread_warning()
+            self.thread_warning.warningLightsSignal.connect(self.whileLights)
+            self.thread_warning.start()
+        else:
+            warning = False
+            self.setWarningLights("gray", "gray", "gray", "gray")
 	
 	# Warning Lights function
-    def whileLights(self,val): 
-        pass
-        ''' complete with necesarry code '''
+    def whileLights(self, val):
+        global warning, leftWarningVar, rightWarningVar
+
+        # Determine left side color (warning OR left turn signal active)
+        if (warning or leftWarningVar) and val == 1:
+            left_color = "orange"
+        else:
+            left_color = "gray"
+
+        # Determine right side color (warning OR right turn signal active)
+        if (warning or rightWarningVar) and val == 1:
+            right_color = "orange"
+        else:
+            right_color = "gray"
+
+        # Set left side (light1, light2) and right side (light3, light4)
+        self.setWarningLights(left_color, left_color, right_color, right_color)
+
+
 
 	
 	############################### EXERCISE 6 ##############################
